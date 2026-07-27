@@ -1,0 +1,165 @@
+/* ============================================================
+   Сайт-визитка Нины · «структура всегда спасает»
+   Тёплая палитра, скругления, минимализм.
+   Все цвета собраны в одном месте (ниже) — меняй тут.
+   ============================================================ */
+
+:root {
+  --bg:        #FAECE7; /* основной фон (тёплый крем)   */
+  --bg-soft:   #F7E2D8; /* фон блока проектов           */
+  --accent:    #D85A30; /* акцент (коралл): кнопки, ссылки */
+  --accent-2:  #E0A88F; /* мягкий акцент: рамки          */
+  --text:      #4A1B0C; /* основной текст (тёмный)       */
+  --text-2:    #7A4B3A; /* приглушённый текст            */
+  --text-3:    #993C1D; /* подзаголовки                  */
+  --border:    #F0C9BB; /* тонкие разделители            */
+  --radius:    24px;    /* скругление кнопок/карточек     */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ссылки в тексте */
+a { color: inherit; text-decoration: none; }
+
+/* --- Шапка --------------------------------------------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(20px, 6vw, 72px);
+  max-width: 1000px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 700; font-size: 16px; letter-spacing: 0.5px; color: var(--text-3); }
+.nav { display: flex; gap: 22px; }
+.nav a { color: var(--text-2); font-size: 15px; transition: color 0.2s; }
+.nav a:hover { color: var(--accent); }
+
+/* --- Первый экран -------------------------------------------- */
+.hero {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(48px, 10vw, 96px) clamp(20px, 6vw, 72px);
+}
+.hero-title {
+  font-size: clamp(40px, 9vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.hero-tag {
+  margin-top: 20px;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.hero-lead {
+  margin-top: 18px;
+  max-width: 460px;
+  font-size: 17px;
+  color: var(--text-2);
+}
+.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #FFF3EE; }
+.btn-primary:hover { box-shadow: 0 8px 20px rgba(216, 90, 48, 0.28); }
+.btn-ghost { background: transparent; border: 1px solid var(--accent-2); color: var(--text-3); }
+.btn-ghost:hover { background: #FBE4DB; }
+
+/* --- Проекты ------------------------------------------------- */
+.projects {
+  background: var(--bg-soft);
+  padding: clamp(40px, 8vw, 72px) 0;
+}
+.section-title {
+  max-width: 1000px;
+  margin: 0 auto 28px;
+  padding: 0 clamp(20px, 6vw, 72px);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.projects-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Карточка проекта */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  min-height: 150px;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(74, 27, 12, 0.10); }
+.project-emoji { font-size: 26px; }
+.project-name { margin-top: 12px; font-size: 18px; font-weight: 700; color: var(--text); }
+.project-desc { margin-top: 6px; font-size: 14px; color: var(--text-2); flex-grow: 1; }
+.project-link { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.project-link::after { content: " →"; }
+
+/* Карточка-заглушка «скоро» */
+.project-card.placeholder {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-2);
+  border-style: dashed;
+  border-color: var(--accent-2);
+  background: transparent;
+}
+.project-card.placeholder:hover { transform: none; box-shadow: none; }
+
+/* --- Подвал -------------------------------------------------- */
+.site-footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 6vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a { font-size: 15px; color: var(--text-3); transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { font-size: 13px; color: var(--text-2); }
+
+/* --- Телефоны ------------------------------------------------ */
+@media (max-width: 520px) {
+  .site-footer { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нина Виноградова — ops · pm · vibecoding</title>
+  <meta name="description" content="Нина Виноградова — операционный менеджер и проджект. Делаю простые полезные приложения. Структура всегда спасает." />
+
+  <!-- Иконка во вкладке браузера (эмодзи-оберег) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧿</text></svg>" />
+
+  <!-- Соцсети (красивое превью при отправке ссылки) -->
+  <meta property="og:title" content="Нина Виноградова — ops · pm · vibecoding" />
+  <meta property="og:description" content="Делаю простые полезные приложения. Структура всегда спасает." />
+  <meta property="og:type" content="website" />
+
+  <!-- Шрифт Manrope с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="site-header">
+    <a href="#top" class="logo">Нина <span aria-hidden="true">🧿</span></a>
+    <nav class="nav">
+      <a href="#projects">проекты</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="hero">
+      <h1 class="hero-title">структура<br />всегда спасает</h1>
+      <p class="hero-tag">ops · pm · vibecoding</p>
+      <p class="hero-lead">
+        Делаю простые полезные приложения, которые облегчают жизнь.
+        Чем проще — тем лучше.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/vinograninka" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="https://instagram.com/vinograninka" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+    <section class="projects" id="projects">
+      <h2 class="section-title">Проекты</h2>
+      <!-- Карточки проектов сюда подставляет script.js.
+           Чтобы добавить проект — открой файл projects.js. -->
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ / КОНТАКТЫ -->
+  <footer class="site-footer" id="contacts">
+    <div class="footer-links">
+      <a href="https://t.me/vinograninka" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/vinograninka" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:vinograninka@gmail.com">vinograninka@gmail.com</a>
+    </div>
+    <p class="footer-copy">© 2026 Нина Виноградова</p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
